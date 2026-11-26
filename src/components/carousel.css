@@ -130,7 +130,7 @@ button {
 
 .info span {
     position: relative;
-    left: 355px;
+    right: -560px;
     margin-top: 0;
     font-size: 30px;
     font-weight: bold;
