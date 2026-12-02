@@ -7,10 +7,6 @@
   font-family: 'Poppins', sans-serif;
 }
 
-
-
-
-
 /* Background */
 .logbox {
   width: 100%;
@@ -34,9 +30,7 @@
   z-index: 0;
 }
 
-
 /* Glass Form */
-
 .log-form {
   width: 450px;
   max-width: 100%;
@@ -53,7 +47,6 @@
   gap: 20px;
 
   background: rgba(19, 30, 70, 0.22);
-
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
@@ -63,37 +56,12 @@
 }
 
 /* Moving Gradient Border */
-
-/* Moving Gradient Border */
-.log-form {
-  width: 450px;
-  min-height: 500px;
-  padding: 40px 30px;
-  position: relative;
-  z-index: 1;
-  isolation: isolate;
-
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
-  background: rgba(19, 30, 70, 0.22);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  border: 3px solid transparent;
-  border-radius: 18px;
-
-  color: white;
-}
-
-/* Moving gradient border */
 .log-form::before {
   content: "";
   position: absolute;
-  inset: -3px;
-  border-radius: 20px;
+  inset: 0;
   padding: 3px;
+  border-radius: inherit;
 
   background: linear-gradient(
     120deg,
@@ -129,8 +97,6 @@
     background-position: 0% 50%;
   }
 }
-
-
 
 /* Heading */
 .log-form h1 {
@@ -280,15 +246,16 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-.load{
-   
-    position: relative;
-    top: 10px;
 
+/* Loading */
+.load {
+  position: relative;
+  top: 10px;
 }
+
 /* Spinner and Loading text alignment */
 .spin {
-color: white;
+  color: white;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -299,7 +266,7 @@ color: white;
 }
 
 .spin .ant-spin {
- position: relative;
+  position: relative;
   bottom: -10px;
   line-height: 0;
 }
@@ -381,37 +348,4 @@ color: white;
 .google-login-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-/* Mobile responsive */
-@media (max-width: 600px) {
-  .logbox {
-    padding: 18px;
-  }
-
-  .log-form {
-    width: 100%;
-    min-height: 460px;
-    padding: 30px 20px;
-    gap: 16px;
-  }
-
-  .log-form h1 {
-    font-size: 27px;
-  }
-
-  .input-row {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-
-  .input-row label {
-    font-size: 13px;
-    padding-top: 0;
-  }
-
-  .email,
-  .pass {
-    height: 45px;
-  }
 }
