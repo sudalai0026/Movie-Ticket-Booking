@@ -35,6 +35,18 @@ body {
     position: relative;
     left: 5px;
 }
+.movie-title {
+    color: #F5E6C8;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    justify-content: center;
+    margin: 15px 8px;
+    text-transform: capitalize;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
 
 .img {
     width: 300px;

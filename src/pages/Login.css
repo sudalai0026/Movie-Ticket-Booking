@@ -1,346 +1,389 @@
-.log-form {
-    text-align: center;
-    width: 400px;
-    height: 460px;
-    padding: 40px;
-    margin-top: 195px;
-    z-index: 1;
-    isolation: isolate;
-    background: rgba(16, 33, 65, 0.18);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(100, 160, 255, 0.35);
-    border-radius: 15px;
-    box-shadow:
-        0 0 15px rgba(37, 99, 235, 0.4),
-        0 0 30px rgba(37, 99, 235, 0.2);
 
-    transition: all 0.6s ease-in-out;
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-
-
-.log-form:hover {
-    transform: scale(1.01) translateY(-7px);
-
-    box-shadow:
-        0 8px 15px rgba(41, 164, 235, 0.3),
-        0 0 25px rgba(37, 99, 235, 0.5);
-}
-
-
-
-.log-form::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    padding: 2px;
-    border-radius: inherit;
-    z-index: -1;
-
-    background: conic-gradient(from var(--angle),
-            #00f5ff,
-            #2563eb,
-            #a855f7,
-            #00f5ff);
-
-    mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    mask-composite: exclude;
-    -webkit-mask-composite: xor;
-    filter:
-        drop-shadow(0 0 5px #00f5ff) drop-shadow(0 0 8px #2563eb) drop-shadow(0 0 15px #a855f7);
-
-    animation: borderRotate 8s linear infinite;
-}
-
-
-
-@property --angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
-@keyframes borderRotate {
-    to {
-        --angle: 360deg;
-    }
+/* Common settings */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
 
 
 
 
+/* Background */
 .logbox {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    background-image: url("/login-bg.jpg");
-    background-size: cover;
-
-    font-size: 18px;
-    overflow: hidden;
-
-    width: 100%;
-    height: 100vh;
-    position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  background: #080d20;
 }
 
-
-
-.error-mgs {
-    color: rgb(180, 15, 131);
-    font-size: 15px;
-    position: absolute;
-    top: 80%;
-    left: 59px;
-    font-family: sans-serif;
-    white-space: nowrap;
+/* Background video */
+.video-btn {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  z-index: 0;
 }
 
-.error-pass {
-    color: rgb(180, 15, 131);
-    font-family: sans-serif;
-    font-size: 14px;
-    position: absolute;
-    left: 69px;
-    top: 175%;
+/* Glass form */
+.log-form {
+  width: 450px;
+  max-width: 100%;
+  min-height: 500px;
+  padding: 40px 30px;
+
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+
+  background: rgba(19, 30, 70, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: none;
+  border-radius: 18px;
+  color: white;
 }
 
+/* Moving border */
+.log-form::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  padding: 2px;
 
+  background: linear-gradient(
+    120deg,
+    #654bff,
+    #00d9ff,
+    #a64dff,
+    #654bff
+  );
 
-.email {
-    position: relative;
-    right: 18px;
-    bottom: -40px;
-    padding: 10px 70px;
-    font-size: 15px;
-    color: rgb(2, 108, 201);
-    font-family: sans-serif;
-    background: transparent;
-    border: 1px solid rgb(16, 75, 165);
-    border-radius: 10px;
+  background-size: 300% 300%;
+  animation: movingBorder 5s linear infinite;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  z-index: -1;
 }
 
-.text-email {
-    position: relative;
-    right: 20px;
-    bottom: -40px;
-    color: aliceblue;
-    font-family: sans-serif;
+@keyframes movingBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
+/* Heading */
+.log-form h1 {
+  text-align: center;
+  color: #38aaff;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 22px;
+}
 
+/* Input rows */
+.input-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: start;
+  gap: 10px;
+}
 
+.input-row label {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding-top: 13px;
+}
+
+/* Inputs */
+.email,
 .pass {
-    padding: 10px 70px;
-    font-size: 15px;
-    position: relative;
-    right: 18px;
-    bottom: -80px;
-    background: transparent;
-    border: 1px solid rgb(16, 75, 165);
-    border-radius: 10px;
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+
+  border: 1px solid #8baeff;
+  border-radius: 9px;
+  outline: none;
+
+  background: #e8f0ff;
+  color: #111;
+  font-size: 14px;
+  font-weight: 400;
 }
 
-.text-pass {
-    position: relative;
-    right: 20px;
-    bottom: -80px;
-    color: aliceblue;
-    font-family: sans-serif;
+.email::placeholder,
+.pass::placeholder {
+  color: #555;
+  font-size: 13px;
 }
 
+.email:focus,
+.pass:focus {
+  border: 2px solid #00c8ff;
+  box-shadow: 0 0 12px rgba(0, 200, 255, 0.5);
+}
 
+/* Password and message */
+.password-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
 
+/* Fixed message space */
+.message-slot {
+  width: 100%;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+/* Error */
+.login-error {
+  position: static;
+  width: 100%;
+  color: #ff7777;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Success */
+.login-success {
+  position: static;
+  width: 100%;
+  color: #70ffad;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Forgot password */
 .forget {
-    color: rgb(90, 171, 247);
-    position: absolute;
-    top: 300px;
-    left: 300px;
-    font-family: sans-serif;
+  text-align: right;
+  color: #39baff;
+  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
 }
 
-.tap {
-    position: relative;
-    bottom: 40px;
-}
-
-
-
-h1 {
-    color: rgb(64, 150, 224);
-    font-family: sans-serif;
-    position: relative;
-    bottom: 20px;
-}
-
-
-
+/* Login button */
 .login-btn {
-    width: 100px;
-    height: 40px;
-    color: white;
-    background: transparent;
-    border: 1px solid rgb(16, 75, 165);
-    border-radius: 10px;
-    position: absolute;
-    bottom: 170px;
-    right: 190px;
+  width: 150px;
+  height: 40px;
+  padding: 0 14px;
+  align-self: center;
 
-    transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
+  border: 1px solid rgba(0, 150, 255, 0.4);
+  border-radius: 10px;
+
+  background: rgba(0, 70, 180, 0.2);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
 }
-
 
 .login-btn:hover {
-    transform: scale(1) translateY(-2px);
-    box-shadow: 0 0 15px #0e56a8;
+  background: linear-gradient(90deg, #087bff, #00cfff);
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.5);
 }
 
-.new-account {
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.load{
     position: relative;
-    top: 150px;
-    color: rgb(93, 166, 235);
-    font-family: sans-serif;
+    top: 10px;
+
+}
+/* Spinner and Loading text alignment */
+.spin {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  bottom: 10px;
+  white-space: nowrap;
+}
+
+.spin .ant-spin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.spin .ant-spin-dot {
+  margin: 0;
+}
+
+/* Create account */
+.new-account {
+  text-align: center;
+  color: #38aaff;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 15px 0;
 }
 
 .create {
-    color: rgb(171, 205, 238)
+  color: #d7eaff;
+  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 5px;
 }
 
+.create:hover {
+  color: #00d9ff;
+}
 
-
+/* Google login */
 .google-btn {
-    width: 220px;
-    position: absolute;
-    left: 130px;
-    bottom: 30px;
-
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
+.google-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 
+  padding: 8px 15px;
 
+  background: #222;
+  color: white;
 
-.video-btn {
-    position: absolute;
-    top: 0;
-    left: 0;
+  border: 1px solid #555;
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.google-login-btn:hover {
+  background: #333;
+  border-color: #00c8ff;
+}
+
+.google-icon {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  color: #4285f4;
+
+  border-radius: 3px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.google-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .logbox {
+    padding: 18px;
+  }
+
+  .log-form {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
+    min-height: 460px;
+    padding: 30px 20px;
+    gap: 16px;
+  }
 
-.spin {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    gap: 6px;
-    white-space: nowrap;
-    position: absolute;
-    inset: 0;
-}
+  .log-form h1 {
+    font-size: 27px;
+  }
 
+  .input-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
 
-.spiner {
-    display: inline-flex;
-    flex-shrink: 0;
+  .input-row label {
+    font-size: 13px;
+    padding-top: 0;
+  }
 
-}
-
-.spiner .ant-spin-dot {
-    position: relative;
-    right: 15px;
-    bottom: 10px;
-
-    font-size: 10px;
-}
-
-.spiner .ant-spin-dot-item {
-    background-color: #00f5ff;
-}
-
-
-@media (max-width: 600px) {
-
-    .log-form {
-        position: relative;
-        top: -5px;
-        width: 90%;
-        max-width: 400px;
-        height: 460px;
-        padding: 20px;
-        margin-top: 0;
-        box-sizing: border-box;
-    }
-
-}
-
-
-@media (max-width: 600px) {
-
-    .email,
-    .pass {
-        width: 100%;
-        max-width: 250px;
-        padding: 10px;
-        box-sizing: border-box;
-        right: 0;
-    }
-
-    .text-email,
-    .text-pass {
-        right: 0;
-    }
-
-    .error-pass {
-        position: absolute;
-        left: 98px;
-        top: 175%;
-
-    }
-
-    .error-mgs {
-        position: absolute;
-        top: 80%;
-        left: 90px;
-    }
-}
-
-@media(max-width:600px) {
-
-    .login-btn {
-        position: relative;
-        bottom: -100px;
-        right: 60px;
-    }
-
-    .forget {
-        font-size: 16px;
-        position: relative;
-        left: 110px;
-        top: 29px;
-        width: 90px;
-    }
-
-    .google-btn {
-
-        position: relative;
-        left: 40px;
-        bottom: -50px;
-
-    }
-
-
+  .email,
+  .pass {
+    height: 45px;
+  }
 }

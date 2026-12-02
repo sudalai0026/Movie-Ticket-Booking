@@ -1,184 +1,437 @@
-.photo {
-    position: relative;
-    right: 370px;
-    top: 10px;
-    width: 150px;
-    height: 180px;
+body {
+    background: #080d1b;
 }
 
-.box {
-    height: 200px;
-    background: linear-gradient(135deg, #03081b, #162449, #364c7a);
-    border: 1px solid #10486d;
-    display: flex;
-    justify-content: center;
-    position: relative;
-    top: 10px;
-    margin-bottom: 10px;
-
-}
-
-.para {
-    width: 150px;
-    height: 100px;
-    position: relative;
-    right: -400px;
-    bottom: 50px;
-}
-
-
-
-.price {
+.cart-page {
+    min-height: 100vh;
+    padding: 20px 30px 50px;
+    box-sizing: border-box;
     color: white;
-    height: 20px;
-    width: 150px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Heading */
+
+.cart-heading {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.cart-heading h1 {
+    color: #f5e6c8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin: 15px 0 5px;
+}
+
+.cart-heading p {
+    color: #9eacc8;
+    margin: 0;
+    width: auto;
     position: static;
-    position: relative;
-    top: -45px;
-    left: 300px;
-    font-family: sans-serif;
-    font-size: 20px;
-}
-
-.countbox {
-
-    height: 30px;
-    position: relative;
-    top: 80px;
-    left: 100px;
-}
-
-p {
-    width: 150px;
-    position: relative;
-    top: -10px;
-    left: 500px;
-}
-
-span {
-    padding: 10px;
-    color: white;
-}
-
-.empty-cart {
-    color: white;
-    font-family: sans-serif;
-    position: relative;
-    top: 250px;
-    left: 350px;
-    font-size: 30px;
-
-}
-
-.q-btn {
-
-    width: 50px;
-    height: 30px;
-    color: white;
-    background: linear-gradient(110deg, #152f66, #15315c);
-    border: 1px solid #10486d;
-    border-radius: 5px;
 }
 
 .add-bck {
-    background: linear-gradient(110deg, #2563EB, #7C3AED);
-    color: white;
-    width: 100px;
-    height: 40px;
-    position: relative;
+    position: absolute;
+    left: 0;
     top: 5px;
+    width: 95px;
+    height: 38px;
+    color: white;
     background: transparent;
+    border: 1px solid #24517e;
     border-radius: 8px;
-    border: 1px solid #10486d;
-    transition: all 0.3s ease;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .add-bck:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 15px #1946a1;
+    background: #173b68;
+    box-shadow: 0 0 12px #2563eb55;
 }
 
+/* Main layout */
 
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 25px;
+    align-items: start;
+}
 
+.cart-movies {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
 
+/* Movie card */
+
+.movie-cart-card {
+    min-height: 190px;
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) 150px;
+    align-items: center;
+    gap: 22px;
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        120deg,
+        #0b142b,
+        #172b50,
+        #263f6b
+    );
+
+    border: 1px solid #234b76;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.movie-cart-card:hover {
+    transform: translateY(-3px);
+    border-color: #4987ce;
+    box-shadow: 0 8px 22px #00000040;
+}
+
+.photo {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid #56739c;
+}
+
+.movie-info {
+    min-width: 0;
+}
+
+.movie-info h2 {
+    color: #f5e6c8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.movie-info p {
+    position: static;
+    width: auto;
+    color: #c5d1e5;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.movie-info p span {
+    color: #8fa8ca;
+    margin-right: 8px;
+    padding: 0;
+}
+
+.movie-info h3 {
+    color: #78a9ff;
+    font-size: 19px;
+    margin: 12px 0 0;
+}
+
+/* Quantity */
+
+.quantity-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-control > span {
+    color: #a9bddb;
+    padding: 0;
+    font-size: 13px;
+}
+
+.quantity-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-buttons button {
+    width: 34px;
+    height: 34px;
+    color: white;
+    background: #142f58;
+    border: 1px solid #28609a;
+    border-radius: 7px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quantity-buttons button:hover {
+    background: #315fa5;
+}
+
+.quantity-buttons strong {
+    min-width: 18px;
+    text-align: center;
+    color: white;
+}
+
+/* Booking summary */
+
+.booking-summary,
+.ticket-details {
+    padding: 23px;
+    background: linear-gradient(145deg, #111e39, #1c3155);
+    border: 1px solid #315985;
+    border-radius: 13px;
+    box-shadow: 0 8px 25px #00000035;
+}
+
+.booking-summary {
+    position: sticky;
+    top: 20px;
+}
+
+.booking-summary h2,
+.ticket-details h2 {
+    color: #f5e6c8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    margin: 0 0 25px;
+}
+
+.summary-row,
+.total-row,
+.success-movie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0;
+    color: #b9c9e0;
+    font-size: 14px;
+}
+
+.summary-row strong,
+.success-movie strong {
+    color: white;
+    text-align: right;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #456080;
+    margin: 20px 0;
+}
+
+.total-row {
+    color: white;
+    font-size: 17px;
+}
+
+.total-row strong {
+    color: #80b4ff;
+    font-size: 22px;
+}
+
+.book-btn,
+.home-btn {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(110deg, #2563eb, #7c3aed);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.book-btn:hover,
+.home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px #5368ff66;
+}
+
+.secure-text {
+    position: static;
+    width: auto;
+    color: #9aacc9;
+    text-align: center;
+    font-size: 11px;
+    margin: 15px 0 0;
+}
+
+/* Empty cart */
+
+.empty-cart-box {
+    max-width: 500px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 40px 25px;
+    background: #111e39;
+    border: 1px solid #294d78;
+    border-radius: 15px;
+}
+
+.empty-icon {
+    font-size: 55px;
+}
+
+.empty-cart-box h2 {
+    position:relative;
+    left: -70px;
+    color: #f5e6c8;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.empty-cart-box p {
+    position: static;
+    width: auto;
+    color: #9eacc8;
+    margin: 15px 0 25px;
+}
+
+/* Booking success */
+
+.success-container {
+    max-width: 600px;
+    margin: 35px auto;
+    text-align: center;
+    padding: 25px;
+}
+
+.success-check {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    color: white;
+    background: #168653;
+    border: 5px solid #3bdc91;
+    border-radius: 50%;
+    font-size: 48px;
+    font-weight: bold;
+    box-shadow: 0 0 30px #20c77b55;
+    animation: successPop 0.5s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-container > h1 {
+    color: #57e6a1;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+}
+
+.success-message {
+    position: static;
+    width: auto;
+    color: #a9bddb;
+    margin: 12px 0 28px;
+}
+
+.ticket-details {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.success-movie {
+    color: #d5e0f1;
+    font-size: 13px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary {
+        position: static;
+    }
+}
+
+/* Mobile */
 
 @media (max-width: 600px) {
-
-    .box {
-        display: grid;
-        grid-template-columns: 110px minmax(0, 1fr);
-        grid-template-areas:
-            "photo details"
-            "count count";
-        gap: 10px;
-        height: auto;
-        min-height: 200px;
-        padding: 12px;
-        box-sizing: border-box;
+    .cart-page {
+        padding: 15px 12px 35px;
     }
 
-    .photo {
-        grid-area: photo;
-        position: static;
-        width: 100%;
-        max-width: 110px;
-        height: 140px;
-        object-fit: cover;
+    .cart-heading {
+        padding-top: 45px;
     }
 
-    .box .para {
-        grid-area: details;
-        position: static;
-        width: 100%;
-        height: auto;
-        align-self: center;
-    }
-
-    .box .para p {
-        position: static;
-        width: 100%;
-        font-size: 14px;
-        color: white;
-        margin: 8px 0;
-    }
-
-    .countbox {
-        grid-area: count;
-        position: static;
-        width: 100%;
-        height: auto;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .countbox span {
-        padding: 5px;
-    }
-
-    .price {
-        position: static;
-        width: auto;
-        height: auto;
-        font-size: 15px;
-        margin-left: auto;
-    }
-
-    .empty-cart {
-        display: block;
-        position: static;
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        text-align: center;
-        font-size: 20px;
-        margin: 100px auto 0;
-        color: white;
+    .cart-heading h1 {
+        font-size: 25px;
     }
 
     .add-bck {
-        margin-left: 10px;
+        top: 0;
     }
 
+    .movie-cart-card {
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .photo {
+        width: 95px;
+        height: 135px;
+    }
+
+    .movie-info h2 {
+        font-size: 17px;
+    }
+
+    .movie-info p {
+        font-size: 12px;
+    }
+
+    .movie-info h3 {
+        font-size: 17px;
+    }
+
+    .quantity-control {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid #345174;
+    }
+
+    .booking-summary {
+        padding: 18px;
+    }
+
+    .success-container {
+        padding: 15px 5px;
+    }
+
+    .success-container > h1 {
+        font-size: 26px;
+    }
+
+    .ticket-details {
+        padding: 17px;
+    }
 }

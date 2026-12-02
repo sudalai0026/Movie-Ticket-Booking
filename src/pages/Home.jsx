@@ -53,7 +53,7 @@ function Home() {
                                     src={movie.image}
                                 /></div>
 
-                            <h3><b>Title:</b>{movie.name}</h3>
+                            <h3 className="movie-title">{movie.name}</h3>
 
                             <button
                                 onClick={() => Handledetails(movie._id)}
