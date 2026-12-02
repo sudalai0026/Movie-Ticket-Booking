@@ -65,12 +65,35 @@
 /* Moving Gradient Border */
 
 /* Moving Gradient Border */
+.log-form {
+  width: 450px;
+  min-height: 500px;
+  padding: 40px 30px;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  background: rgba(19, 30, 70, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 3px solid transparent;
+  border-radius: 18px;
+
+  color: white;
+}
+
+/* Moving gradient border */
 .log-form::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -3px;
+  border-radius: 20px;
   padding: 3px;
-  border-radius: 18px;
 
   background: linear-gradient(
     120deg,
@@ -83,22 +106,15 @@
   background-size: 300% 300%;
   animation: movingBorder 5s linear infinite;
 
-  /* Standard Mask */
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-
-
-  /* Chrome and Safari */
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
+
   -webkit-mask-composite: xor;
 
   pointer-events: none;
-  z-index: 2;
+  z-index: -1;
 }
-
 
 @keyframes movingBorder {
   0% {
