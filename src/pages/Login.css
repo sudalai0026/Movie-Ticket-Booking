@@ -34,7 +34,8 @@
   z-index: 0;
 }
 
-/* Glass form */
+
+/* Glass Form */
 .log-form {
   width: 450px;
   max-width: 100%;
@@ -50,7 +51,7 @@
   justify-content: center;
   gap: 20px;
 
-  background: rgba(19, 30, 70, 0.35);
+  background: transparent;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
@@ -59,13 +60,13 @@
   color: white;
 }
 
-/* Moving border */
+/* Moving Gradient Border */
 .log-form::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  border-radius: 20px;
-  padding: 2px;
+  inset: 0;
+  border-radius: 18px;
+  z-index: -2;
 
   background: linear-gradient(
     120deg,
@@ -76,21 +77,21 @@
   );
 
   background-size: 300% 300%;
-  animation: movingBorder 5s linear infinite;
-
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-
-  z-index: -1;
+  animation: movingBorder 5s ease infinite;
 }
 
+/* Inner Background - Covers Gradient Inside */
+.log-form::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 15px;
+  z-index: -1;
+
+  background: rgba(19, 30, 70, 0.85);
+}
+
+/* Border Animation */
 @keyframes movingBorder {
   0% {
     background-position: 0% 50%;
@@ -104,6 +105,7 @@
     background-position: 0% 50%;
   }
 }
+
 
 /* Heading */
 .log-form h1 {
